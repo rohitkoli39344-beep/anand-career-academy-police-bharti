@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block title %}Dashboard{% endblock %}{% block content %}
+<div class="pagehead"><div><span class="eyebrow">CANDIDATE AREA</span><h1>नमस्कार, <em>{{user.full_name}}</em></h1><p>तुमच्या अर्जाचा तपशील खाली पाहा.</p></div><span class="pill">● Registered</span></div>
+<section class="panel"><div class="split"><div><span class="eyebrow">APPLICATION DETAILS</span><h2>तुमचा अर्ज</h2></div><span class="tag">ID: PB-{{"%05d"|format(user.id)}}</span></div>
+<div class="details">{% for label,value in [('पूर्ण नाव',user.full_name),('ई-मेल',user.email),('मोबाईल',user.phone),('जन्मतारीख',application.dob),('शिक्षण',application.education),('पदाची पसंती',application.post),('पत्ता',application.address),('नोंदणी तारीख',application.created_at)] %}<div><small>{{label}}</small><b>{{value}}</b></div>{% endfor %}</div>
+<a class="btn primary download" href="{{url_for('receipt_pdf')}}">PDF पावती डाउनलोड करा ↓</a><p class="fine">ही केवळ डेमो नोंदणी पावती आहे; सरकारी अर्जाची पावती किंवा पात्रता प्रमाणपत्र नाही.</p></section>{% endblock %}

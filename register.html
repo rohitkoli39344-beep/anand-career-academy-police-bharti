@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block title %}Register{% endblock %}{% block content %}
+<div class="form-layout"><aside><span class="eyebrow">STEP 01 / REGISTRATION</span><h1>तुमची माहिती<br><em>नोंदवा.</em></h1><p>कृपया योग्य माहिती भरा. प्रत्येक ई-मेलसाठी एकच डेमो अर्ज नोंदवता येईल.</p></aside>
+<section class="panel"><span class="eyebrow">CANDIDATE FORM</span><h2>Registration Form</h2>
+<form method="post" id="registrationForm" class="grid" novalidate>
+<label class="wide">पूर्ण नाव *<input name="full_name" required maxlength="100" placeholder="उदा. राहुल पाटील"></label>
+<label>ई-मेल *<input type="email" name="email" required placeholder="you@example.com"></label><label>मोबाईल *<input name="phone" required inputmode="numeric" pattern="[0-9]{10}" maxlength="10" placeholder="10 अंकी नंबर"></label>
+<label>जन्मतारीख *<input type="date" name="dob" required></label><label>शैक्षणिक पात्रता *<select name="education" required><option value="">निवडा</option><option>10वी उत्तीर्ण</option><option>12वी उत्तीर्ण</option><option>पदवी</option><option>इतर</option></select></label>
+<label>पदाची पसंती *<select name="post" required><option value="">निवडा</option><option>पोलीस शिपाई</option><option>पोलीस चालक</option><option>SRPF</option><option>इतर / ठरलेले नाही</option></select></label>
+<label class="wide">पूर्ण पत्ता *<textarea name="address" rows="3" required maxlength="500" placeholder="गाव, तालुका, जिल्हा, राज्य"></textarea></label>
+<label class="wide">Password *<input type="password" name="password" required minlength="8" autocomplete="new-password" placeholder="किमान 8 अक्षरे"><small>इतरत्र वापरत नसलेला password निवडा.</small></label>
+<div class="notice wide">डेमो प्रोजेक्टमध्ये आधार क्रमांक, कागदपत्रे किंवा संवेदनशील वैयक्तिक माहिती टाकू नका.</div><p id="formError" class="form-error wide" aria-live="polite"></p>
+<button class="btn primary wide" type="submit">अर्ज नोंदवा ↗</button></form></section></div>{% endblock %}

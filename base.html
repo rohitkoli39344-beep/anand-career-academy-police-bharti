@@ -1,0 +1,7 @@
+<!doctype html><html lang="mr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}Police Bharti Portal{% endblock %}</title>
+<link rel="stylesheet" href="{{ url_for('static',filename='style.css') }}"><script defer src="{{ url_for('static',filename='app.js') }}"></script></head>
+<body><header class="nav"><a class="brand" href="{{ url_for('home') }}"><b>PB</b><span>Police Bharti<small>REGISTRATION PORTAL</small></span></a>
+<nav><a href="{{ url_for('home') }}">Home</a>{% if session.get('user_id') %}{% if session.get('role')=='admin' %}<a href="{{ url_for('admin') }}">Admin Panel</a>{% else %}<a href="{{ url_for('dashboard') }}">Dashboard</a>{% endif %}<a class="navbtn" href="{{ url_for('logout') }}">Logout</a>{% else %}<a href="{{ url_for('login') }}">Login</a><a class="navbtn" href="{{ url_for('register') }}">Register</a>{% endif %}</nav></header>
+<main class="wrap">{% with msgs=get_flashed_messages(with_categories=true) %}{% for cat,msg in msgs %}<div class="alert {{cat}}">{{msg}}</div>{% endfor %}{% endwith %}{% block content %}{% endblock %}</main>
+<footer>Educational demo project · अधिकृत सरकारी वेबसाइट नाही.</footer></body></html>
