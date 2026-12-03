@@ -1,0 +1,5 @@
+venv/
+__pycache__/
+*.pyc
+police_bharti.db
+.env
